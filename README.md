@@ -1,73 +1,123 @@
-# React + TypeScript + Vite
+# 📅 Agenda Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Uma aplicação para gerenciar seus compromissos e eventos. Com uma interface responsiva, você pode criar, visualizar, editar e excluir compromissos de forma simples e eficiente.
 
-Currently, two official plugins are available:
+## 🎯 Sobre o Projeto
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+A **Agenda Frontend** é uma aplicação web desenvolvida para facilitar o gerenciamento de compromissos pessoais e profissionais. A aplicação oferece:
 
-## React Compiler
+- ✅ **Criação de compromissos** com título, descrição e data/hora
+- 📆 **Visualização em calendário** interativo com destaque para datas com compromissos
+- 🔍 **Busca e filtros** por título e intervalo de datas
+- ✏️ **Edição e exclusão** de compromissos existentes
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 🚀 Tecnologias Utilizadas
 
-## Expanding the ESLint configuration
+- **React + Vite**
+- **Tailwind CSS**
+- **Shadcn/ui**
+- **Formik**
+- **Yup**
+- **Axios**
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## 🛠️ Como Foi Desenvolvido
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### Arquitetura do Projeto
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+O projeto segue uma estrutura organizada e escalável:
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```
+src/
+├── components/          # Componentes reutilizáveis
+│   ├── ui/             # Componentes UI do shadcn
+│   ├── header.tsx      # Cabeçalho da aplicação
+│   ├── footer.tsx      # Rodapé da aplicação
+│   ├── pagination.tsx  # Componente de paginação
+│   ├── edit-commitment-drawer.tsx  # Componente de drawer para edição
+│   └── delete-commitment-modal.tsx # Componente de modal para exclusão
+├── pages/              # Páginas principais
+│   ├── agenda.tsx      # Página de visualização da agenda
+│   └── commitment.tsx  # Página de criação de compromissos
+├── router/             # Configuração de rotas
+│   └── routes.tsx
+├── schema/             # Schemas de validação (Yup)
+│   └── commitment.schema.ts
+├── services/           # Serviços de API
+│   └── api.ts
+└── utils/              # Funções utilitárias
+    └── masks.ts        # Formatação de datas
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### Principais Funcionalidades Implementadas
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+#### 1. **Página de Agenda** (`/`)
+- Calendário interativo com seleção de intervalo de datas
+- Listagem de compromissos com paginação
+- Busca por título em tempo real
+- Destaque visual para datas que possuem compromissos
+- Ações de edição e exclusão com confirmação
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+#### 2. **Página de Compromissos** (`/compromisso`)
+- Formulário completo com validação em tempo real
+- Campos: Título, Descrição e Data/Hora
+- Feedback visual de erros de validação
+- Notificações de sucesso/erro ao criar compromissos
+
+### Validação de Formulários
+
+O projeto utiliza **Formik** para gerenciar o estado dos formulários e **Yup** para validação:
+
+- Validação em tempo real conforme o usuário digita
+- Mensagens de erro claras e específicas
+- Prevenção de submissão com dados inválidos
+- Feedback visual imediato
+
+## 📦 Instalação e Uso
+
+### Pré-requisitos
+
+- Node.js (versão 18 ou superior)
+- npm
+
+### Passos para Instalação
+
+1. Clone o repositório:
+```bash
+git clone https://github.com/danilobarros3/agenda-frontend
+cd agenda-frontend
 ```
+
+2. Instale as dependências:
+```bash
+npm install
+```
+
+3. Crie um arquivo .env e coloque a rota da API
+
+4. Inicie o servidor de desenvolvimento:
+```bash
+npm run dev
+```
+
+5. Acesse a aplicação no navegador:
+```
+http://localhost:5173
+```
+
+## 🔄 Fluxo de Dados
+
+1. O usuário preenche o formulário na página de compromissos
+2. Formik gerencia o estado do formulário
+3. Yup valida os dados antes do envio
+4. Axios envia os dados para a API
+5. Notificações toast informam o resultado da operação
+6. A lista de compromissos é atualizada automaticamente
+
+## 📝 Licença
+
+Este projeto está sob a licença especificada no arquivo `LICENSE`.
+
+## 👨‍💻 Autor
+
+Danilo Barros
+
