@@ -95,7 +95,7 @@ O projeto utiliza **Formik** para gerenciar o estado dos formulários e **Yup** 
 
 ### Pré-requisitos
 
-- Node.js (versão 18 ou superior)
+- Node.js (versão 20.19+ or 22.12+)
 - npm
 
 ### Passos para Instalação
