@@ -71,7 +71,6 @@ src/
 <img width="1440" height="863" alt="Screenshot 2025-11-13 at 16 29 26" src="https://github.com/user-attachments/assets/09bc0f1a-dc7e-4ed1-a6b8-b54c2339647b" />
 <img width="415" height="795" alt="Screenshot 2025-11-13 at 16 18 33" src="https://github.com/user-attachments/assets/f7cbfe97-156c-47a2-9e66-e2e349c873cd" />
 <img width="419" height="807" alt="Screenshot 2025-11-13 at 16 22 43" src="https://github.com/user-attachments/assets/f4c46ab8-2ae2-4904-8e19-624c879495e6" />
-<img width="411" height="799" alt="Screenshot 2025-11-13 at 16 22 22" src="https://github.com/user-attachments/assets/7ee28118-ae60-49ce-a5a3-93a316a234ae" />
 
 #### 2. **Página de Compromissos** (`/compromisso`)
 - Formulário completo com validação em tempo real
