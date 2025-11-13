@@ -186,6 +186,8 @@ function CalendarDayButton({
     if (modifiers.focused) ref.current?.focus()
   }, [modifiers.focused])
 
+  const hasCommitment = modifiers.hasCommitment
+
   return (
     <Button
       ref={ref}
@@ -207,7 +209,12 @@ function CalendarDayButton({
         className
       )}
       {...props}
-    />
+    >
+      <span>{props.children}</span>
+      {hasCommitment && (
+        <span className="absolute bottom-1 left-1/2 size-1.5 -translate-x-1/2 rounded-full bg-primary data-[selected-single=true]:bg-primary-foreground data-[range-start=true]:bg-primary-foreground data-[range-end=true]:bg-primary-foreground" />
+      )}
+    </Button>
   )
 }
 
