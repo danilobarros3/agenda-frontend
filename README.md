@@ -14,6 +14,7 @@ A **Agenda Frontend** é uma aplicação web desenvolvida para facilitar o geren
 ## 🚀 Tecnologias Utilizadas
 
 - **React + Vite**
+- **TypeScript**
 - **Tailwind CSS**
 - **Shadcn/ui**
 - **Formik**
@@ -56,6 +57,13 @@ src/
 - Busca por título em tempo real
 - Destaque visual para datas que possuem compromissos
 - Ações de edição e exclusão com confirmação
+
+<img width="1440" height="859" alt="Screenshot 2025-11-13 at 16 15 00" src="https://github.com/user-attachments/assets/cc944756-7a6a-4b39-8a49-b0ec6f5e5bb3" />
+<img width="1440" height="853" alt="Screenshot 2025-11-13 at 16 23 28" src="https://github.com/user-attachments/assets/5b8524a7-dc6d-4544-8545-0209c339f1e3" />
+<img width="411" height="798" alt="Screenshot 2025-11-13 at 16 15 24" src="https://github.com/user-attachments/assets/90267ed3-4201-4895-83f7-e9f4f15f789b" />
+<img width="396" height="787" alt="Screenshot 2025-11-13 at 16 15 38" src="https://github.com/user-attachments/assets/a233ca6c-8230-400b-be42-21a9ac9a7d1d" />
+
+
 
 #### 2. **Página de Compromissos** (`/compromisso`)
 - Formulário completo com validação em tempo real
