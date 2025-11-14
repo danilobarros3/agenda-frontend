@@ -10,8 +10,9 @@ import {
 } from "@/schema/commitment.schema";
 import { Textarea } from "@/components/ui/textarea";
 import { useState } from "react";
-import api from "@/services/api";
+import { api } from "@/services/api";
 import { toast } from "sonner";
+import { useAuth } from "@/context/auth-context";
 
 export interface CommitmentValues {
   title: string;
@@ -21,7 +22,7 @@ export interface CommitmentValues {
 export default function Commitment() {
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
-
+  const { userId } = useAuth();
   const handleSubmitCommitment = async (values: CommitmentValues) => {
     try {
       setLoading(true);
@@ -29,13 +30,15 @@ export default function Commitment() {
         title: values.title,
         description: values.description,
         dateTime: `${values.dateTime}:00`,
+        userId: userId,
       };
       const data = await api.post("/commitments/createCommitment", payload);
       toast.success(data.data.message || "Compromisso criado com sucesso");
-      await new Promise(resolve => setTimeout(resolve, 1000));
+      await new Promise((resolve) => setTimeout(resolve, 1000));
       commitmentFormik.resetForm();
     } catch (error: any) {
-      const errorMessage = error?.response?.data?.message || "Erro ao criar compromisso";
+      const errorMessage =
+        error?.response?.data?.message || "Erro ao criar compromisso";
       toast.error(errorMessage);
       console.error(error);
     } finally {
@@ -136,7 +139,7 @@ export default function Commitment() {
             <Button
               type="button"
               variant="outline"
-              onClick={() => navigate("/")}
+              onClick={() => navigate("/agenda")}
               className="sm:order-2"
             >
               Ver agenda

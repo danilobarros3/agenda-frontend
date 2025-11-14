@@ -16,23 +16,11 @@ import { Calendar } from "@/components/ui/calendar";
 import { DynamicPagination } from "@/components/pagination";
 import { EditCommitmentDrawer } from "@/components/edit-commitment-drawer";
 import { DeleteCommitmentDialog } from "@/components/delete-commitment-modal";
-import api from "@/services/api";
-
-interface CommitmentResponse {
-  id: number;
-  title: string;
-  description: string;
-  dateTime: string;
-  createdAt: string;
-  updatedAt: string;
-}
-
-interface CommitmentsApiResponse {
-  commitments: CommitmentResponse[];
-  total: number;
-  totalPages: number;
-  currentPage: number;
-}
+import { api } from "@/services/api";
+import type {
+  CommitmentResponse,
+  CommitmentsApiResponse,
+} from "@/types/commitment.types";
 
 export default function Agenda() {
   const navigate = useNavigate();
@@ -99,7 +87,7 @@ export default function Agenda() {
       if (Array.isArray(data.commitments)) {
         data.commitments.forEach((commitment) => {
           if (commitment.dateTime) {
-            const dateKey = commitment.dateTime.split('T')[0];
+            const dateKey = commitment.dateTime.split("T")[0];
             dates.add(dateKey);
           }
         });
@@ -160,8 +148,8 @@ export default function Agenda() {
             modifiers={{
               hasCommitment: (date) => {
                 const year = date.getFullYear();
-                const month = String(date.getMonth() + 1).padStart(2, '0');
-                const day = String(date.getDate()).padStart(2, '0');
+                const month = String(date.getMonth() + 1).padStart(2, "0");
+                const day = String(date.getDate()).padStart(2, "0");
                 const dateKey = `${year}-${month}-${day}`;
                 return datesWithCommitments.has(dateKey);
               },
@@ -231,11 +219,11 @@ export default function Agenda() {
           ) : (
             <>
               <div className="grid gap-3 sm:grid-cols-2 sm:gap-4">
-                {commitments.map((commitment, index) => (
+                {commitments?.map((commitment, index) => (
                   <div
                     key={
-                      commitment.dateTime
-                        ? `${commitment.dateTime}-${index}`
+                      commitment?.dateTime
+                        ? `${commitment?.dateTime}-${index}`
                         : `commitment-${index}`
                     }
                     className="group relative flex flex-col gap-2 rounded-xl border border-border bg-background/70 p-4 shadow-sm transition hover:-translate-y-1 hover:shadow-md sm:gap-3 sm:rounded-2xl sm:p-5"
@@ -263,16 +251,16 @@ export default function Agenda() {
                         <Trash2 className="size-3.5 sm:size-4" />
                       </Button>
                     </div>
-                    {commitment.dateTime && (
+                    {commitment?.dateTime && (
                       <time className="text-xs font-medium text-primary sm:text-sm">
-                        {formatDateTime(commitment.dateTime)}
+                        {formatDateTime(commitment?.dateTime)}
                       </time>
                     )}
                     <h3 className="text-lg font-semibold sm:text-xl">
-                      {commitment.title || "Sem título"}
+                      {commitment?.title || "Não informado"}
                     </h3>
                     <p className="text-xs text-muted-foreground sm:text-sm">
-                      {commitment.description || "Sem descrição"}
+                      {commitment?.description || "Não informado"}
                     </p>
                   </div>
                 ))}

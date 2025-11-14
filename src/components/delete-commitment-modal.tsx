@@ -10,17 +10,10 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import api from "@/services/api";
+import { api } from "@/services/api";
 import { toast } from "sonner";
+import type { CommitmentResponse } from "@/types/commitment.types";
 
-interface CommitmentResponse {
-  id: number;
-  title: string;
-  description: string;
-  dateTime: string;
-  createdAt: string;
-  updatedAt: string;
-}
 
 interface DeleteCommitmentDialogProps {
   open: boolean;
@@ -84,11 +77,11 @@ export function DeleteCommitmentDialog({
                 Compromisso:
               </p>
               <p className="text-base font-semibold text-foreground">
-                {commitment.title || "Sem título"}
+                {commitment?.title || "Não informado"}
               </p>
-              {commitment.description && (
+              {commitment?.description && (
                 <p className="line-clamp-2 text-sm text-muted-foreground">
-                  {commitment.description}
+                  {commitment?.description || "Não informado"}
                 </p>
               )}
             </div>

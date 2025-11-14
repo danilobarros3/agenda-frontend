@@ -17,10 +17,10 @@ import {
   commitmentSchema,
   initialCommitmentValues,
 } from "@/schema/commitment.schema";
-import api from "@/services/api";
+import { api } from "@/services/api";
 import { toast } from "sonner";
 import { useState } from "react";
-import { formatDateLong } from "@/utils/masks";
+import { convertToLocalDateTime, formatDateLong } from "@/utils/masks";
 
 interface CommitmentResponse {
   id: number;
@@ -45,13 +45,14 @@ export function EditCommitmentDrawer({
   onSuccess,
 }: EditCommitmentDrawerProps) {
   const [loading, setLoading] = useState(false);
+
   const editFormik = useFormik({
     initialValues: commitment
       ? {
           title: commitment.title || "",
           description: commitment.description || "",
           dateTime: commitment.dateTime
-            ? commitment.dateTime.slice(0, 16)
+            ? convertToLocalDateTime(commitment.dateTime)
             : new Date().toISOString().slice(0, 16),
         }
       : initialCommitmentValues,

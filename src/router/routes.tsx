@@ -1,23 +1,25 @@
-import Agenda from "@/pages/agenda";
-import Commitment from "@/pages/commitment";
-import { BrowserRouter, Routes, Route } from "react-router";
+import { Routes, Route } from "react-router";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
-
+import { PrivateRoute } from "./private-route";
+import Agenda from "@/pages/agenda";
+import Commitment from "@/pages/commitment";
+import { Login } from "@/pages/login";
+import { RegisterAccount } from "@/pages/register-account";
 
 export function Router() {
   return (
-    <BrowserRouter>
-      <div className="flex min-h-screen flex-col">
-        <Header />
-        <div className="flex-1 overflow-y-auto pt-16 pb-16">
-          <Routes>
-            <Route path="/" element={<Agenda />} />
-            <Route path="/compromisso" element={<Commitment />} />
-          </Routes>
-        </div>
-        <Footer />
-      </div>
-    </BrowserRouter>
+    <>
+      <Header />
+      <Routes>
+        <Route path="/" element={<Login />} />
+        <Route path="/criar-conta" element={<RegisterAccount />} />
+        <Route element={<PrivateRoute />}>
+          <Route path="/agenda" element={<Agenda />} />
+          <Route path="/compromisso" element={<Commitment />} />
+        </Route>
+      </Routes>
+      <Footer />
+    </>
   );
 }

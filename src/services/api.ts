@@ -1,14 +1,25 @@
-import axios, { type AxiosInstance } from 'axios';
+import axios from "axios";
 
-
-const api: AxiosInstance = axios.create({
+export const api = axios.create({
     baseURL: import.meta.env.VITE_API_URL,
 });
 
 api.interceptors.request.use((config) => {
-    return config
-}, (error) => {
-    return Promise.reject(error)
-})
+    const token = localStorage.getItem("token");
+    if (token) {
+    config.headers.Authorization = `Bearer ${token}`;
+    }
+    return config;
+});
 
-export default api
+api.interceptors.response.use(
+    (response) => response,
+    (error) => {
+    if (error.response?.status === 401) {
+    localStorage.removeItem("token");
+    localStorage.removeItem("userId");
+    window.location.href = "/";
+    }
+    return Promise.reject(error);
+}
+);
