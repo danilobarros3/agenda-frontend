@@ -140,10 +140,10 @@ src/
 ## Tela de login mobile
 <img width="390" height="790" alt="Screenshot 2025-11-13 at 22 34 56" src="https://github.com/user-attachments/assets/0ad73e12-03ae-4ab3-b5a1-ac3187ab1d5f" />
 
-## Funcionalidade de logout no header desktop 
+## Funcionalidade de logout no header desktop e visualização da tela quando não tem nenhum compromisso encontrado.
 <img width="1440" height="861" alt="Screenshot 2025-11-13 at 22 33 40" src="https://github.com/user-attachments/assets/e6053d7c-ff6b-49e9-a476-941a8fe024b0" />
 
-## Funcionalidade de logout no header mobile 
+## Funcionalidade de logout no header mobile visualização da tela quando não tem nenhum compromisso encontrado.
 <img width="427" height="803" alt="Screenshot 2025-11-13 at 22 34 14" src="https://github.com/user-attachments/assets/f956add4-6c5b-45ff-b434-ecaab5ea4592" />
 
 ### Validação de Formulários
