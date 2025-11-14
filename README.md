@@ -114,6 +114,12 @@ src/
 - **Senha**: Campo obrigatório com mínimo de 6 caracteres
 - **Confirmação de Senha**: Campo obrigatório e deve ser igual à senha informada
 
+## Tela de criar conta desktop
+<img width="1440" height="859" alt="Screenshot 2025-11-13 at 22 35 23" src="https://github.com/user-attachments/assets/dc75f242-bb4c-4b6d-a193-0047d001caab" />
+
+## Tela de criar conta mobile
+<img width="418" height="792" alt="Screenshot 2025-11-13 at 22 35 06" src="https://github.com/user-attachments/assets/322a9b65-f11c-41ad-b308-e8a0040c2b9e" />
+
 #### 4. **Login** (`/`)
 - Formulário de autenticação com validação em tempo real
 - Campos: E-mail e Senha
@@ -127,6 +133,18 @@ src/
 **Validações do Login:**
 - **E-mail**: Campo obrigatório e deve ser um e-mail válido
 - **Senha**: Campo obrigatório com mínimo de 6 caracteres
+
+## Tela de login desktop
+<img width="1440" height="863" alt="Screenshot 2025-11-13 at 22 35 16" src="https://github.com/user-attachments/assets/a45b5a6c-9924-402a-9b34-c2f06d1f03a4" />
+
+## Tela de login mobile
+<img width="390" height="790" alt="Screenshot 2025-11-13 at 22 34 56" src="https://github.com/user-attachments/assets/0ad73e12-03ae-4ab3-b5a1-ac3187ab1d5f" />
+
+## Funcionalidade de logout no header desktop 
+<img width="1440" height="861" alt="Screenshot 2025-11-13 at 22 33 40" src="https://github.com/user-attachments/assets/e6053d7c-ff6b-49e9-a476-941a8fe024b0" />
+
+## Funcionalidade de logout no header mobile 
+<img width="427" height="803" alt="Screenshot 2025-11-13 at 22 34 14" src="https://github.com/user-attachments/assets/f956add4-6c5b-45ff-b434-ecaab5ea4592" />
 
 ### Validação de Formulários
 
