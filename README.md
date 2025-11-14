@@ -6,6 +6,7 @@ Uma aplicação para gerenciar seus compromissos e eventos. Com uma interface re
 
 A **Agenda Frontend** é uma aplicação web desenvolvida para facilitar o gerenciamento de compromissos pessoais e profissionais. A aplicação oferece:
 
+- 🔐 **Autenticação** com criação de conta e login seguro
 - ✅ **Criação de compromissos** com título, descrição e data/hora
 - 📆 **Visualização em calendário** interativo com destaque para datas com compromissos
 - 🔍 **Busca e filtros** por título e intervalo de datas
@@ -38,13 +39,23 @@ src/
 │   └── delete-commitment-modal.tsx # Componente de modal para exclusão
 ├── pages/              # Páginas principais
 │   ├── agenda.tsx      # Página de visualização da agenda
-│   └── commitment.tsx  # Página de criação de compromissos
+│   ├── commitment.tsx  # Página de criação de compromissos
+│   ├── login.tsx       # Página de login
+│   └── register-account.tsx  # Página de criação de conta
 ├── router/             # Configuração de rotas
-│   └── routes.tsx
+│   ├── routes.tsx
+│   └── private-route.tsx  # Rota protegida para autenticação
+├── context/            # Contextos React
+│   └── auth-context.tsx    # Contexto de autenticação
 ├── schema/             # Schemas de validação (Yup)
-│   └── commitment.schema.ts
+│   ├── commitment.schema.ts
+│   ├── login.schema.ts
+│   └── register-account.schema.ts
 ├── services/           # Serviços de API
 │   └── api.ts
+├── types/              # Tipos TypeScript
+│   ├── login-types.ts
+│   └── register-account-types.ts
 └── utils/              # Funções utilitárias
     └── masks.ts        # Formatação de datas
 ```
@@ -88,6 +99,34 @@ src/
 - Campos: Título, Descrição e Data/Hora
 - Feedback visual de erros de validação
 - Notificações de sucesso/erro ao criar compromissos
+
+#### 3. **Criação de Conta** (`/criar-conta`)
+- Formulário de registro com validação em tempo real
+- Campos: Nome, E-mail, Senha e Confirmação de Senha
+- Visualização/ocultação de senha com ícones
+- Feedback visual de erros de validação
+- Notificações de sucesso/erro ao criar conta
+- Redirecionamento automático para login após criação bem-sucedida
+
+**Validações da Criação de Conta:**
+- **Nome**: Campo obrigatório
+- **E-mail**: Campo obrigatório e deve ser um e-mail válido
+- **Senha**: Campo obrigatório com mínimo de 6 caracteres
+- **Confirmação de Senha**: Campo obrigatório e deve ser igual à senha informada
+
+#### 4. **Login** (`/`)
+- Formulário de autenticação com validação em tempo real
+- Campos: E-mail e Senha
+- Visualização/ocultação de senha com ícones
+- Feedback visual de erros de validação
+- Notificações de sucesso/erro ao fazer login
+- Armazenamento de token e ID do usuário no localStorage
+- Redirecionamento automático para agenda após login bem-sucedido
+- Link para criação de conta caso o usuário não tenha uma
+
+**Validações do Login:**
+- **E-mail**: Campo obrigatório e deve ser um e-mail válido
+- **Senha**: Campo obrigatório com mínimo de 6 caracteres
 
 ### Validação de Formulários
 
